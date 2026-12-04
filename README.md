@@ -48,7 +48,7 @@ Hvert push til `main` kører workflowet [Deploy moodboard](.github/workflows/pag
 | Flyv frit | `W A S D` / piletaster, `Q` `E` ned/op | |
 | Flyv hurtigere | Hold `Shift` mens du flyver eller scroller | |
 | Åbn | Klik på et kort | Tryk på et kort |
-| I viseren | `←` `→` bladrer, `Esc` lukker | |
+| I viseren | `←` `→` eller `A` `D` bladrer, `Esc` lukker | |
 | Tilbage til overblik | `H` eller sigtekorn-knappen | Sigtekorn-knappen |
 | Orbit eller liste | Knappen nederst i midten, eller `L` | Knappen nederst i midten |
 | Ringenes hældning | Plan/Kryds under logoet, eller `K`. Plan: alle ringe i ét plan, 20° hældning. Kryds: hver kategori hælder sin vej, 26–34° | Plan/Kryds under logoet |

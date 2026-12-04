@@ -29,10 +29,12 @@ export class Viewer {
       if (e.key === 'Escape') {
         e.preventDefault();
         this.close();
-      } else if (e.key === 'ArrowLeft') {
+      } else if (e.metaKey || e.ctrlKey || e.altKey) {
+        // leave shortcuts like cmd+D to the browser
+      } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
         e.preventDefault();
         this.onStep?.(-1);
-      } else if (e.key === 'ArrowRight') {
+      } else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
         e.preventDefault();
         this.onStep?.(1);
       } else if (e.key === 'Tab') {
