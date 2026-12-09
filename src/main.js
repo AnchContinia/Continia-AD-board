@@ -344,10 +344,13 @@ async function makeLogoSprite(height) {
   const img = new Image();
   img.src = 'brand/continia-logomark-white.svg';
   await img.decode();
+  // The SVG carries width/height, so every browser rasterises it at its own
+  // aspect; without them Safari drew it into a 300x150 box and the mark came
+  // out squashed.
   const aspect = 380.76 / 358.16;
   const c = document.createElement('canvas');
-  c.height = 512;
-  c.width = Math.round(512 * aspect);
+  c.height = 1024;
+  c.width = Math.round(1024 * aspect);
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
