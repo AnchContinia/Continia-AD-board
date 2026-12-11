@@ -114,6 +114,11 @@
     </div>
 
     <div class="status">
+      <div class="mouseswitch" role="group" aria-label="Musens retning" data-active="normal">
+        <span class="mouseswitch__thumb" aria-hidden="true"></span>
+        <button type="button" data-mouse="normal" aria-pressed="true" title="Normal mus: træk trækker verden med">Normal</button>
+        <button type="button" data-mouse="inverted" aria-pressed="false" title="Inverteret mus: træk drejer kameraet den anden vej">Inverteret</button>
+      </div>
       <span class="status__count" data-status aria-live="polite"></span>
       <button class="btn btn--ghost-dark btn--round" type="button" data-home aria-label="Tilbage til overblik (H)" title="Tilbage til overblik (H)">
         <i class="fa-light fa-crosshairs" aria-hidden="true"></i>

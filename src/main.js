@@ -661,11 +661,16 @@ const state = {
   viewChangedAt: 0,
   tilt: savedTilt(), // 'plan' | 'cross'
   tiltMix: 0, // 0 = plan, 1 = cross; eases toward state.tilt
+  mouse: savedMouse(), // 'normal' | 'inverted'
 };
 state.tiltMix = state.tilt === 'cross' ? 1 : 0;
 
 function savedTilt() {
   try { return localStorage.getItem('adboard:tilt') === 'cross' ? 'cross' : 'plan'; } catch { return 'plan'; }
+}
+
+function savedMouse() {
+  try { return localStorage.getItem('adboard:mouse') === 'inverted' ? 'inverted' : 'normal'; } catch { return 'normal'; }
 }
 
 let listView = null; // built the first time the list is shown
@@ -909,8 +914,12 @@ canvas.addEventListener('pointermove', (e) => {
   }
 
   const locked = document.pointerLockElement === canvas;
-  const dx = locked ? e.movementX : e.clientX - drag.lastX;
-  const dy = locked ? e.movementY : e.clientY - drag.lastY;
+  const rawX = locked ? e.movementX : e.clientX - drag.lastX;
+  const rawY = locked ? e.movementY : e.clientY - drag.lastY;
+  // The mouse switch flips looking (drag and right-click), never panning or touch.
+  const flip = e.pointerType === 'mouse' && drag.mode !== 'pan' && state.mouse === 'inverted' ? -1 : 1;
+  const dx = rawX * flip;
+  const dy = rawY * flip;
   drag.lastX = e.clientX;
   drag.lastY = e.clientY;
   if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 5) drag.moved = true;
@@ -1188,6 +1197,22 @@ function setTilt(tilt) {
 
 syncTiltSwitch();
 tiltButtons.forEach((b) => b.addEventListener('click', () => setTilt(b.dataset.tilt)));
+
+// Mouse switch: normal or inverted look, remembered per browser.
+const mouseSwitch = $('.mouseswitch');
+const mouseButtons = mouseSwitch.querySelectorAll('[data-mouse]');
+
+function syncMouseSwitch() {
+  mouseSwitch.dataset.active = state.mouse;
+  mouseButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mouse === state.mouse)));
+}
+
+syncMouseSwitch();
+mouseButtons.forEach((b) => b.addEventListener('click', () => {
+  state.mouse = b.dataset.mouse;
+  syncMouseSwitch();
+  try { localStorage.setItem('adboard:mouse', state.mouse); } catch { /* private mode */ }
+}));
 
 // ---------------------------------------------------------------- category picker
 
